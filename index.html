@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre Univers 💫</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at bottom, #0b0c2a, #000);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 20px;
+}
+
+/* 🌌 STARS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* 🎵 BUTTON */
+button {
+    background: #ff4d88;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* 💬 CHAT */
+.chat-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.message {
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    max-width: 70%;
+}
+
+.her {
+    background: #333;
+    text-align: left;
+}
+
+.me {
+    background: #ff4d88;
+    margin-left: auto;
+}
+
+/* 🖼 FIRST MESSAGE IMAGE */
+.first-message-img {
+    width: 300px;
+    max-width: 90%;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 77, 136, 0.6);
+    transition: 0.3s;
+}
+
+.first-message-img:hover {
+    transform: scale(1.05);
+}
+
+/* 🎥 VIDEOS */
+video {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+/* 🎮 GAME */
+.hidden {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+  <source src="our-song.mp3" type="audio/mp3">
+</audio>
+
+<button onclick="startMusic()">Entrer dans notre univers 💫</button>
+
+<div class="stars"></div>
+
+<!-- 🌌 INTRO -->
+<section>
+    <h1>Bienvenue dans notre univers 🌙</h1>
+    <p>Chaque étoile ici représente un moment avec toi...</p>
+</section>
+
+<!-- 💬 CHAT SECTION -->
+<section>
+    <h2>Où tout a commencé 💬</h2>
+
+    <div class="chat-container">
+        <div class="message her">Hey 😊</div>
+        <div class="message me">Hey... je crois que je viens de rencontrer quelqu’un d’incroyable.</div>
+        <div class="message her">Ah oui ? 😏</div>
+        <div class="message me">Oui. Et je ne le savais pas encore… mais c’était toi.</div>
+    </div>
+
+    <h3>Notre tout premier message 💖</h3>
+    <img src="first-message.jpg" class="first-message-img">
+</section>
+
+<!-- 🎮 FIRST GAME VIDEOS -->
+<section>
+    <h2>Notre première fois à jouer ensemble 🎮</h2>
+
+    <video controls>
+        <source src="game1.mp4" type="video/mp4">
+    </video>
+
+    <video controls>
+        <source src="game2.mp4" type="video/mp4">
+    </video>
+</section>
+
+<!-- 🎮 MINI GAME -->
+<section>
+    <h2>Mini Jeu 💕</h2>
+    <p>Quelle est ma chose préférée chez toi ?</p>
+
+    <button onclick="checkAnswer('a')">Ton sourire</button>
+    <button onclick="checkAnswer('b')">Tes yeux</button>
+    <button onclick="checkAnswer('c')">Tout chez toi</button>
+
+    <p id="game-result"></p>
+
+    <div id="surprise" class="hidden">
+        <h3>Surprise 🎁</h3>
+        <p>Je t’aime plus que toutes les étoiles dans ce ciel 🌌</p>
+    </div>
+</section>
+
+<script>
+
+/* 🌌 GENERATE STARS */
+const starsContainer = document.querySelector(".stars");
+
+for (let i = 0; i < 150; i++) {
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    starsContainer.appendChild(star);
+}
+
+/* 🎵 START MUSIC */
+function startMusic() {
+    document.getElementById("bgMusic").play();
+}
+
+/* 🎮 GAME LOGIC */
+function checkAnswer(answer) {
+    const result = document.getElementById("game-result");
+    const surprise = document.getElementById("surprise");
+
+    if (answer === "c") {
+        result.innerHTML = "Bonne réponse ❤️";
+        surprise.classList.remove("hidden");
+    } else {
+        result.innerHTML = "Hmm... essaie encore 💕";
+    }
+}
+
+</script>
+
+</body>
+</html>
